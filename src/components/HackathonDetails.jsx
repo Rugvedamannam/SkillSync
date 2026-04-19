@@ -6,7 +6,6 @@ import {
   FaUsers,
   FaGlobe,
   FaMapMarkerAlt,
-  FaRegClipboard,
   FaBullseye,
   FaCalendarAlt,
 } from "react-icons/fa";
@@ -33,7 +32,7 @@ export default function HackathonDetails() {
         const email = localStorage.getItem("userEmail");
 
         const res = await fetch(
-          `http://localhost:8003/api/hackathons/${id}?email=${email}`,
+          `${process.env.REACT_APP_API_URL}/api/hackathons/${id}?email=${email}`,
           {
             headers: {
               "Content-Type": "application/json",
@@ -66,7 +65,7 @@ export default function HackathonDetails() {
         const email = localStorage.getItem("userEmail");
 
         const res = await fetch(
-          `http://localhost:8003/api/register/check?email=${email}&hackathonId=${id}`
+          `${process.env.REACT_APP_API_URL}/api/register/check?email=${email}&hackathonId=${id}`
         );
 
         const data = await res.json();
@@ -109,10 +108,8 @@ export default function HackathonDetails() {
       const diff = targetTime - now;
 
       if (diff <= 0) {
-
         clearInterval(interval);
         setHasStarted(true);
-
         return;
       }
 
@@ -163,7 +160,7 @@ export default function HackathonDetails() {
         className={styles.heroCard}
         style={{
           backgroundImage: hackathon.banner
-            ? `url(http://localhost:8003${hackathon.banner})`
+            ? `url(${process.env.REACT_APP_API_URL}${hackathon.banner})`
             : "none",
         }}
       >
@@ -190,10 +187,6 @@ export default function HackathonDetails() {
               {buttonText}
             </button>
 
-            <button className={styles.secondaryBtn}>
-              View Guide
-            </button>
-
           </div>
 
         </div>
@@ -201,7 +194,6 @@ export default function HackathonDetails() {
       </section>
 
       {/* COUNTDOWN */}
-
       <section className={styles.countdownCard}>
 
         <div>
@@ -217,7 +209,6 @@ export default function HackathonDetails() {
         </div>
 
         {!hasStarted && (
-
           <div className={styles.timer}>
             {["days", "hours", "minutes", "seconds"].map((unit) => (
               <div key={unit} className={styles.timeBox}>
@@ -226,13 +217,11 @@ export default function HackathonDetails() {
               </div>
             ))}
           </div>
-
         )}
 
       </section>
 
       {/* DETAILS GRID */}
-
       <section className={styles.detailsGrid}>
 
         <div className={styles.leftCol}>
@@ -246,34 +235,17 @@ export default function HackathonDetails() {
             <Timeline hackathonId={id}/>
           </div>
 
-          <div className={styles.rulesGrid}>
+          {/* ELIGIBILITY ONLY */}
+          <div className={styles.rulesCard}>
 
-            <div className={styles.rulesCard}>
-              <div className={styles.rulesHeader}>
-                <FaRegClipboard />
-                <h4>Rules</h4>
-              </div>
-
-              <ul>
-                {(hackathon.rules || []).map((r, i) => (
-                  <li key={i}>{r}</li>
-                ))}
-              </ul>
-
+            <div className={styles.rulesHeader}>
+              <FaBullseye />
+              <h4>Eligibility</h4>
             </div>
 
-            <div className={styles.rulesCard}>
-
-              <div className={styles.rulesHeader}>
-                <FaBullseye />
-                <h4>Eligibility</h4>
-              </div>
-
-              <ul>
-                <li>{hackathon.eligibilityText}</li>
-              </ul>
-
-            </div>
+            <ul>
+              <li>{hackathon.eligibilityText}</li>
+            </ul>
 
           </div>
 
@@ -288,9 +260,7 @@ export default function HackathonDetails() {
             <ul>
 
               {eventDetails.map((detail, i) => {
-
                 const Icon = detail.icon;
-
                 return (
                   <li key={i}>
                     <Icon /> {detail.value}
