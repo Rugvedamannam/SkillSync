@@ -9,7 +9,11 @@ const ForgotPassword = () => {
 
   const handleSendOtp = async () => {
     try {
+<<<<<<< HEAD
       await axios.post(`${process.env.REACT_APP_API_URL}/forgot-password`, { email });
+=======
+      await axios.post("http://localhost:8003/api/forgot-password", { email });
+>>>>>>> 4fa4aa1 (everything done)
 
       localStorage.setItem("resetEmail", email);
       navigate("/otp");

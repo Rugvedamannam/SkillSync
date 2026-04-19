@@ -40,7 +40,7 @@ export default function OrganizerHeader() {
   return (
     <nav className={styles.navbar}>
       <div className={styles.logo} onClick={() => navigate("/")}>
-        SkillSync
+        SkillMatrix
       </div>
 
       <ul className={`${styles.navLinks} ${menuOpen ? styles.active : ""}`}>

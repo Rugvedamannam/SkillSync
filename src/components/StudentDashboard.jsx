@@ -30,7 +30,7 @@ export default function StudentDashboard() {
           </h1>
           <p>
             Join the right team, collaborate on projects, and develop real-world
-            skills through SkillSync.
+            skills through SkillMatrix.
           </p>
 
           {!isLoggedIn ? (
@@ -53,7 +53,7 @@ export default function StudentDashboard() {
             className={`${styles.card} ${styles.teal}`}
             onClick={() => handleNavigation("/chat")}
           >
-            <h3>SkillSync Chat</h3>
+            <h3>SkillMatrix Chat</h3>
             <p>Real-time team communication</p>
           </div>
 

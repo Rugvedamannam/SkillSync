@@ -43,10 +43,10 @@ export default function ProjectDetails() {
           </div>
         </div>
 
-        <div className={styles.actions}>
+        {/* <div className={styles.actions}>
           <button className={styles.primary}>Submit Project</button>
           <button className={styles.secondary}>Update Project</button>
-        </div>
+        </div> */}
       </div>
 
       {/* CONTENT */}

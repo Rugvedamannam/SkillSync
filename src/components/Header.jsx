@@ -40,11 +40,11 @@ export default function Header() {
   return (
     <nav className={styles.navbar}>
       <div className={styles.logo} onClick={() => navigate("/")}>
-        SkillSync
+        SkillMatrix
       </div>
 
       <ul className={`${styles.navLinks} ${menuOpen ? styles.active : ""}`}>
-        <li onClick={() => handleNavigation("/chat")}>SkillSync Chat</li>
+        <li onClick={() => handleNavigation("/chat")}>SkillMatrix Chat</li>
         <li onClick={() => handleNavigation("/workplace")}>Workplace</li>
         <li onClick={() => handleNavigation("/projects")}>Project Info</li>
         <li onClick={() => handleNavigation("/TeamInfo")}>Team Info</li>

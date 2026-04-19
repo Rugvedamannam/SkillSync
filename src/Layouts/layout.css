@@ -1,0 +1,10 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;        /* full screen */
+}
+
+.content {
+  flex: 1;              /* take remaining space */
+  overflow-y: auto;     /* ✅ SCROLL ENABLED HERE */
+}

@@ -17,7 +17,11 @@ const ResetPassword = () => {
     }
 
     try {
+<<<<<<< HEAD
       await axios.post(`${process.env.REACT_APP_API_URL}/reset-password`, {
+=======
+      await axios.post("http://localhost:8003/api/reset-password", {
+>>>>>>> 4fa4aa1 (everything done)
         email,
         otp,
         newPassword,

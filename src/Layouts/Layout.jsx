@@ -7,7 +7,7 @@ export default function Layout() {
   return (
     <>
       <Header />
-      <Outlet />   {/* 👈 page content comes here */}
+      <Outlet />
       <Footer />
     </>
   );

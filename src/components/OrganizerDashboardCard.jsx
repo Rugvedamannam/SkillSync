@@ -89,7 +89,7 @@ export default function OrganizerHackathonCard() {
               <h3>{item.name}</h3>
 
               {/* Theme */}
-              <p>{item.theme || "No description available."}</p>
+              <p>{item.mode || "No description available."}</p>
 
               {/* Button */}
               <button

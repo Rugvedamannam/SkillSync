@@ -24,7 +24,11 @@ const OtpVerification = () => {
     try {
       setLoading(true);
 
+<<<<<<< HEAD
       await axios.post(`${process.env.REACT_APP_API_URL}/forgot-password`, {
+=======
+      await axios.post("http://localhost:8003/api/forgot-password", {
+>>>>>>> 4fa4aa1 (everything done)
         email,
       });
 
