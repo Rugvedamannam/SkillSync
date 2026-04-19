@@ -17,16 +17,7 @@ export default function DashboardHackathonCards() {
         const token = localStorage.getItem("token");
 
         const res = await axios.get(
-<<<<<<< HEAD
-          `${process.env.REACT_APP_API_URL}/api/register/registered?email=${email}`
-=======
-          "http://localhost:8003/api/hackathons/my-hackathons",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`
-            }
-          }
->>>>>>> 4fa4aa1 (everything done)
+          `${process.env.REACT_APP_API_URL}/hackathons/my-hackathons`
         );
 
         setHackathons(res.data.hackathons || []);

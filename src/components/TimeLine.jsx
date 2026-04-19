@@ -37,7 +37,7 @@ export default function Timeline({ hackathonId }) {
         const token = localStorage.getItem("token");
 
         const res = await axios.get(
-          `${process.env.REACT_APP_API_URL}/api/timeline/${hackathonId}`,
+          `${process.env.REACT_APP_API_URL}/timeline/${hackathonId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`

@@ -24,7 +24,7 @@ const Signup = () => {
     }
 
     try {
-      const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/signup`, {
+      const response = await axios.post(`${process.env.REACT_APP_API_URL}/signup`, {
         name: fullName,
         email,
         password,
