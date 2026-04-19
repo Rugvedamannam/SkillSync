@@ -14,15 +14,22 @@ export default function DashboardHackathonCards() {
     const fetchHackathons = async () => {
       try {
 
-        const email = localStorage.getItem("userEmail");
+        const token = localStorage.getItem("token");
 
         const res = await axios.get(
-          `http://localhost:8003/api/register/registered?email=${email}`
+<<<<<<< HEAD
+          `${process.env.REACT_APP_API_URL}/api/register/registered?email=${email}`
+=======
+          "http://localhost:8003/api/hackathons/my-hackathons",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+>>>>>>> 4fa4aa1 (everything done)
         );
 
-        console.log("Registered hackathons:", res.data);
-
-        setHackathons(res.data || []);
+        setHackathons(res.data.hackathons || []);
 
       } catch (err) {
         console.error("Failed to fetch hackathons", err);
@@ -39,23 +46,16 @@ export default function DashboardHackathonCards() {
       {/* Header */}
       <div className={styles.header}>
         <div>
-          <h2>Registered Hackathons</h2>
-          <p>Your participated hackathons</p>
+          <h2>My Hackathons</h2>
+          <p>Hackathons created by you</p>
         </div>
-
-        <button
-          className={styles.viewAll}
-          onClick={() => navigate("/view-all")}
-        >
-          View All Hackathons <ArrowRight size={16} />
-        </button>
       </div>
 
       {/* Cards */}
       <div className={styles.wrapper}>
 
         {hackathons.length === 0 && (
-          <p>No registered hackathons yet</p>
+          <p>No hackathons created yet</p>
         )}
 
         {hackathons.slice(0, 3).map((item) => (
@@ -80,7 +80,7 @@ export default function DashboardHackathonCards() {
 
             <button
               className={styles.button}
-              onClick={() => navigate(`/hackathon/${item._id}`)}
+              onClick={() => navigate(`/hackthondetails/${item._id}`)}
             >
               Explore Hackathon <ArrowRight size={16} />
             </button>
