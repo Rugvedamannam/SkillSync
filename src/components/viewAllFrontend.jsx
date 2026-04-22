@@ -20,7 +20,7 @@ export default function ViewAllFrontend() {
         const email = localStorage.getItem("userEmail");
 
         const res = await axios.get(
-          `${process.env.REACT_APP_API_URL}/register/registered?email=${email}`
+          `${process.env.REACT_APP_API_URL}/api/register/registered?email=${email}`
         );
 
         console.log("Registered hackathons:", res.data);

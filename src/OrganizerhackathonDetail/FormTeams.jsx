@@ -11,7 +11,7 @@ export default function FormTeams() {
       setLoading(true);
 
       await axios.post(
-        `${process.env.REACT_APP_API_URL}/hackathons/${hackathonId}/form-teams`,
+        `${process.env.REACT_APP_API_URL}/api/hackathons/${hackathonId}/form-teams`,
         {},
         {
           headers: {

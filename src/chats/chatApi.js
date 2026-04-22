@@ -11,7 +11,7 @@ const getAuthHeaders = () => {
 
 // Fetch all conversations (teams + direct messages)
 export const fetchConversations = async () => {
-  const response = await fetch(`${API_URL}/teams/conversations`, {
+  const response = await fetch(`${API_URL}/api/teams/conversations`, {
     headers: getAuthHeaders()
   });
   
@@ -24,7 +24,7 @@ export const fetchConversations = async () => {
 
 // Fetch user's teams
 export const fetchUserTeams = async () => {
-  const response = await fetch(`${API_URL}/teams/my-teams`, {
+  const response = await fetch(`${API_URL}/api/teams/my-teams`, {
     headers: getAuthHeaders()
   });
   
@@ -37,7 +37,7 @@ export const fetchUserTeams = async () => {
 
 // Fetch team by ID
 export const fetchTeamById = async (teamId) => {
-  const response = await fetch(`${API_URL}/teams/${teamId}`, {
+  const response = await fetch(`${API_URL}/api/teams/${teamId}`, {
     headers: getAuthHeaders()
   });
   
@@ -50,7 +50,7 @@ export const fetchTeamById = async (teamId) => {
 
 // Fetch team members
 export const fetchTeamMembers = async (teamId) => {
-  const response = await fetch(`${API_URL}/teams/${teamId}/members`, {
+  const response = await fetch(`${API_URL}/api/teams/${teamId}/members`, {
     headers: getAuthHeaders()
   });
   
@@ -63,7 +63,7 @@ export const fetchTeamMembers = async (teamId) => {
 
 // Fetch recent messages for a room
 export const fetchRecentMessages = async (roomId, limit = 30) => {
-  const response = await fetch(`${API_URL}/chat/recent/${roomId}?limit=${limit}`, {
+  const response = await fetch(`${API_URL}/api/chat/recent/${roomId}?limit=${limit}`, {
     headers: getAuthHeaders()
   });
   
@@ -76,7 +76,7 @@ export const fetchRecentMessages = async (roomId, limit = 30) => {
 
 // Fetch chat history with pagination
 export const fetchChatHistory = async (roomId, page = 1, limit = 50) => {
-  const response = await fetch(`${API_URL}/chat/history/${roomId}?page=${page}&limit=${limit}`, {
+  const response = await fetch(`${API_URL}/api/chat/history/${roomId}?page=${page}&limit=${limit}`, {
     headers: getAuthHeaders()
   });
   
@@ -89,7 +89,7 @@ export const fetchChatHistory = async (roomId, page = 1, limit = 50) => {
 
 // Create a new team
 export const createTeam = async (teamData) => {
-  const response = await fetch(`${API_URL}/teams/create`, {
+  const response = await fetch(`${API_URL}/api/teams/create`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(teamData)
@@ -104,7 +104,7 @@ export const createTeam = async (teamData) => {
 
 // Add member to team
 export const addTeamMember = async (teamId, memberData) => {
-  const response = await fetch(`${API_URL}/teams/${teamId}/members`, {
+  const response = await fetch(`${API_URL}/api/teams/${teamId}/members`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(memberData)
@@ -119,7 +119,7 @@ export const addTeamMember = async (teamId, memberData) => {
 
 // Remove member from team
 export const removeTeamMember = async (teamId, memberId) => {
-  const response = await fetch(`${API_URL}/teams/${teamId}/members/${memberId}`, {
+  const response = await fetch(`${API_URL}/api/teams/${teamId}/members/${memberId}`, {
     method: "DELETE",
     headers: getAuthHeaders()
   });
@@ -133,7 +133,7 @@ export const removeTeamMember = async (teamId, memberId) => {
 
 // Get direct message room ID
 export const getDirectRoomId = async (otherUserId) => {
-  const response = await fetch(`${API_URL}/teams/dm/${otherUserId}`, {
+  const response = await fetch(`${API_URL}/api/teams/dm/${otherUserId}`, {
     headers: getAuthHeaders()
   });
   
@@ -146,7 +146,7 @@ export const getDirectRoomId = async (otherUserId) => {
 
 // Search messages in a room
 export const searchMessages = async (roomId, query) => {
-  const response = await fetch(`${API_URL}/chat/search/${roomId}?q=${encodeURIComponent(query)}`, {
+  const response = await fetch(`${API_URL}/api/chat/search/${roomId}?q=${encodeURIComponent(query)}`, {
     headers: getAuthHeaders()
   });
   
@@ -159,7 +159,7 @@ export const searchMessages = async (roomId, query) => {
 
 // Mark messages as read
 export const markMessagesAsRead = async (messageIds, userId) => {
-  const response = await fetch(`${API_URL}/chat/read`, {
+  const response = await fetch(`${API_URL}/api/chat/read`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({ messageIds, userId })
@@ -176,7 +176,7 @@ export const markMessagesAsRead = async (messageIds, userId) => {
 
 // Send an invite to join a team
 export const sendInvite = async (teamId, inviteeEmail, message = "") => {
-  const response = await fetch(`${API_URL}/invites/send`, {
+  const response = await fetch(`${API_URL}/api/invites/send`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({ teamId, inviteeEmail, message })
@@ -193,7 +193,7 @@ export const sendInvite = async (teamId, inviteeEmail, message = "") => {
 
 // Get pending invites for current user
 export const fetchMyInvites = async () => {
-  const response = await fetch(`${API_URL}/invites/my-invites`, {
+  const response = await fetch(`${API_URL}/api/invites/my-invites`, {
     headers: getAuthHeaders()
   });
   
@@ -206,7 +206,7 @@ export const fetchMyInvites = async () => {
 
 // Get invites sent by current user
 export const fetchSentInvites = async () => {
-  const response = await fetch(`${API_URL}/invites/sent`, {
+  const response = await fetch(`${API_URL}/api/invites/sent`, {
     headers: getAuthHeaders()
   });
   
@@ -219,7 +219,7 @@ export const fetchSentInvites = async () => {
 
 // Accept an invite
 export const acceptInvite = async (inviteId) => {
-  const response = await fetch(`${API_URL}/invites/accept/${inviteId}`, {
+  const response = await fetch(`${API_URL}/api/invites/accept/${inviteId}`, {
     method: "POST",
     headers: getAuthHeaders()
   });
@@ -235,7 +235,7 @@ export const acceptInvite = async (inviteId) => {
 
 // Decline an invite
 export const declineInvite = async (inviteId) => {
-  const response = await fetch(`${API_URL}/invites/decline/${inviteId}`, {
+  const response = await fetch(`${API_URL}/api/invites/decline/${inviteId}`, {
     method: "POST",
     headers: getAuthHeaders()
   });
@@ -251,7 +251,7 @@ export const declineInvite = async (inviteId) => {
 
 // Cancel a sent invite
 export const cancelInvite = async (inviteId) => {
-  const response = await fetch(`${API_URL}/invites/cancel/${inviteId}`, {
+  const response = await fetch(`${API_URL}/api/invites/cancel/${inviteId}`, {
     method: "DELETE",
     headers: getAuthHeaders()
   });
@@ -269,7 +269,7 @@ export const cancelInvite = async (inviteId) => {
 
 // Search users by name or email
 export const searchUsers = async (query) => {
-  const response = await fetch(`${API_URL}/users/search?query=${encodeURIComponent(query)}`, {
+  const response = await fetch(`${API_URL}/api/users/search?query=${encodeURIComponent(query)}`, {
     headers: getAuthHeaders()
   });
   
@@ -284,7 +284,7 @@ export const searchUsers = async (query) => {
 
 // Get all users (for browsing)
 export const fetchAllUsers = async () => {
-  const response = await fetch(`${API_URL}/users`, {
+  const response = await fetch(`${API_URL}/api/users`, {
     headers: getAuthHeaders()
   });
   

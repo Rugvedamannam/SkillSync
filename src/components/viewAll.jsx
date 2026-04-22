@@ -17,7 +17,7 @@ export default function DashboardHackathonCards() {
         const token = localStorage.getItem("token");
 
         const res = await axios.get(
-          `${process.env.REACT_APP_API_URL}/hackathons/my-hackathons`
+          `${process.env.REACT_APP_API_URL}/api/hackathons/my-hackathons`
         );
 
         setHackathons(res.data.hackathons || []);

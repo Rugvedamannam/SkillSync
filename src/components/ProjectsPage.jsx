@@ -16,7 +16,7 @@ const ProjectsPage = () => {
         const token = localStorage.getItem("token");
 
         const res = await axios.get(
-          `${process.env.REACT_APP_API_URL}/projects/my-projects`,
+          `${process.env.REACT_APP_API_URL}/api/projects/my-projects`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

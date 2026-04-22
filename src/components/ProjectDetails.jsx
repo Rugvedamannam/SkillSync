@@ -12,7 +12,7 @@ export default function ProjectDetails() {
     const fetchProject = async () => {
       try {
         const res = await axios.get(
-          `${process.env.REACT_APP_API_URL}/projects/${id}`
+          `${process.env.REACT_APP_API_URL}/api/projects/${id}`
         );
         console.log("PROJECT DETAILS 👉", res.data);
         setProject(res.data);

@@ -501,7 +501,7 @@ export default function SkillTrends() {
 
   // Fetch participants from backend
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_URL}/participants/all`)
+    fetch(`${process.env.REACT_APP_API_URL}/api/participants/all`)
       .then((res) => res.json())
       .then((data) => setParticipants(data))
       .catch((err) => console.error(err));
